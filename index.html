@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine 💖</title>
+
+<style>
+
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(270deg, #ffb6c1, #ff69b4, #ffc0cb);
+    background-size: 400% 400%;
+    animation: bgMove 8s infinite alternate;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+}
+
+@keyframes bgMove {
+    0% {background-position: 0% 50%;}
+    100% {background-position: 100% 50%;}
+}
+
+.container {
+    text-align: center;
+}
+
+h1 {
+    color: #b3005e;
+    font-size: 36px;
+}
+
+#msg {
+    font-size: 22px;
+    margin: 15px;
+    color: #800040;
+    min-height: 30px;
+}
+
+button {
+    padding: 15px 30px;
+    font-size: 20px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    margin: 10px;
+}
+
+#yes {
+    background: #ff3385;
+    color: white;
+    transition: 0.3s;
+}
+
+#no {
+    background: #666;
+    color: white;
+}
+
+.heart {
+    position: absolute;
+    font-size: 25px;
+    animation: float 4s linear forwards;
+}
+
+@keyframes float {
+    from {bottom: 0; opacity: 1;}
+    to {bottom: 100vh; opacity: 0;}
+}
+
+#love {
+    position: fixed;
+    inset: 0;
+    background: rgba(255,182,193,0.95);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+#love h2 {
+    font-size: 50px;
+    color: #b3005e;
+}
+
+</style>
+</head>
+
+<body>
+
+<audio id="song" loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/10/26/audio_6c72ef63a2.mp3">
+</audio>
+
+<div class="container">
+
+<h1 id="title"></h1>
+
+<div id="msg"></div>
+
+<button id="yes">Yes 💕</button>
+<button id="no">No 💔</button>
+
+</div>
+
+<div id="love">
+<h2>I love you so much Babe 💖</h2>
+</div>
+
+<script>
+
+let name = "Marmoura"; // غير الاسم هنا لو حبيت
+
+let title = document.getElementById("title");
+let msg = document.getElementById("msg");
+let yes = document.getElementById("yes");
+let no = document.getElementById("no");
+let song = document.getElementById("song");
+let love = document.getElementById("love");
+
+title.innerText = "Will you be my Valentine " + name + "? 💘";
+
+let sad = [
+ "Why 😢",
+ "My heart 💔",
+ "Please 🥺",
+ "Say yes 😭",
+ "I love you 💕",
+ "Don't go 💌"
+];
+
+let size = 20;
+
+// تشغيل الموسيقى أول ما يلمس الصفحة
+document.body.addEventListener("click", ()=>{
+ song.play();
+},{once:true});
+
+
+// زر No
+no.onclick = function(){
+
+ size += 8;
+
+ yes.style.fontSize = size + "px";
+ yes.style.padding = (size/2)+"px "+size+"px";
+
+ let r = Math.floor(Math.random()*sad.length);
+ msg.innerText = sad[r];
+
+};
+
+
+// زر Yes
+yes.onclick = function(){
+
+ love.style.display = "flex";
+
+ setInterval(makeHeart,100);
+
+};
+
+
+// إنشاء القلوب
+function makeHeart(){
+
+ let h = document.createElement("div");
+ h.className = "heart";
+ h.innerText = "❤️";
+
+ h.style.left = Math.random()*100 + "vw";
+ h.style.fontSize = (20+Math.random()*20)+"px";
+
+ document.body.appendChild(h);
+
+ setTimeout(()=>{
+  h.remove();
+ },4000);
+
+}
+
+</script>
+
+</body>
+</html>
